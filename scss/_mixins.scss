@@ -1,0 +1,34 @@
+@use "sass:map";
+@use "variables" as *;
+
+@mixin button($theme, $variant: primary) {
+  $button-theme: map.get(map.get($theme, buttons), $variant);
+
+  background-color: map.get($button-theme, background);
+  color: map.get($button-theme, text);
+  padding: $spacing-md $spacing-xl;
+  border-radius: $border-radius-sm;
+  border: none;
+  cursor: pointer;
+  font-size: $font-size-base;
+  transition:
+    background-color $transition-duration ease,
+    color $transition-duration ease;
+
+  &:hover {
+    background-color: map.get($button-theme, hover);
+  }
+}
+
+@mixin card($theme, $padding: $spacing-lg, $radius: $border-radius) {
+  margin-top: $spacing-md;
+  padding: $padding;
+  border: $border-width solid map.get($theme, border);
+  border-radius: $radius;
+  background-color: map.get($theme, surface);
+  color: map.get($theme, text);
+  box-shadow: $card-shadow-offset $card-shadow-offset $card-shadow-blur
+    map.get($theme, shadow);
+  text-align: center;
+}
+

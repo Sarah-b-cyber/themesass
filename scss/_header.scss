@@ -1,0 +1,62 @@
+@use "sass:map";
+@use "variables" as *;
+@use "theme" as *;
+
+.header {
+  background-color: map.get($light-theme, primary);
+  color: map.get($light-theme, on-primary);
+  padding: $spacing-lg;
+  text-align: center;
+
+  h1 {
+    font-size: $font-size-heading;
+    margin-bottom: $spacing-sm;
+  }
+
+  body.dark-mode & {
+    background-color: map.get($dark-theme, primary);
+    color: map.get($dark-theme, on-primary);
+  }
+}
+
+.nav {
+  background-color: map.get($light-theme, secondary);
+  padding: $spacing-md 0;
+  text-align: center;
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+
+    li {
+      margin: 0 $spacing-md;
+
+      a {
+        color: map.get($light-theme, nav-text);
+        text-decoration: none;
+        font-weight: bold;
+        padding: $spacing-sm $spacing-md;
+        transition: color $transition-duration ease;
+
+        &:hover {
+          color: map.get($light-theme, accent);
+        }
+      }
+    }
+  }
+
+  body.dark-mode & {
+    background-color: map.get($dark-theme, secondary);
+
+    ul li a {
+      color: map.get($dark-theme, nav-text);
+
+      &:hover {
+        color: map.get($dark-theme, accent);
+      }
+    }
+  }
+}

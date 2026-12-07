@@ -1,0 +1,39 @@
+@use "sass:map";
+@use "variables" as *;
+@use "mixins" as *;
+@use "theme" as *;
+@use "header" as *;
+
+body {
+  background-color: map.get($light-theme, bg);
+  color: map.get($light-theme, text);
+  font-family: $font-family-base;
+  margin: 0;
+
+  &.dark-mode {
+    background-color: map.get($dark-theme, bg);
+    color: map.get($dark-theme, text);
+  }
+}
+
+.container {
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding: $spacing-lg;
+}
+
+.button {
+  @include button($light-theme);
+}
+
+body.dark-mode .button {
+  @include button($dark-theme);
+}
+
+.card {
+  @include card($light-theme);
+}
+
+body.dark-mode .card {
+  @include card($dark-theme);
+}

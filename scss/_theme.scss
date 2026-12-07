@@ -1,0 +1,52 @@
+@use "sass:map";
+
+// Couleurs des composants organisées par rôle et par variante de bouton.
+$light-theme: (
+  bg: #ffffff,
+  surface: #ffffff,
+  text: #222222,
+  primary: #3498db,
+  on-primary: #ffffff,
+  secondary: #2c3e50,
+  nav-text: #ffffff,
+  accent: #f1c40f,
+  border: #e5e7eb,
+  shadow: rgba(0, 0, 0, 0.1),
+  buttons: (
+    primary: (
+      background: #3498db,
+      hover: #2980b9,
+      text: #ffffff,
+    ),
+    secondary: (
+      background: #2c3e50,
+      hover: #1a252f,
+      text: #ffffff,
+    ),
+  ),
+);
+
+$dark-theme: (
+  bg: #181a1b,
+  surface: #242729,
+  text: #f5f5f5,
+  primary: #5dade2,
+  on-primary: #181a1b,
+  secondary: #111820,
+  nav-text: #f5f5f5,
+  accent: #f7dc6f,
+  border: #3a4044,
+  shadow: rgba(0, 0, 0, 0.35),
+  buttons: (
+    primary: (
+      background: #5dade2,
+      hover: #85c1e9,
+      text: #181a1b,
+    ),
+    secondary: (
+      background: #111820,
+      hover: #263746,
+      text: #f5f5f5,
+    ),
+  ),
+);
